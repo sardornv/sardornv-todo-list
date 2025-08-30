@@ -12,7 +12,7 @@ const elModal = document.getElementById("modal")
 const elOvarlay = document.getElementById("ovarlay")
 
 
-
+let editItemId 
 
 // check 
 
@@ -40,8 +40,8 @@ function getTime(){
 
     const month_title = now.getMonth()
     elFullDay.textContent = `${day} ${months[month_title]}, ${year}`
-    elHour.textContent = hour
-    elMinute.textContent = minute
+    elHour.textContent = `${hour} :`
+    elMinute.textContent = `${minute} :`
     elSecond.textContent = second
     return `${hour}:${minute}, ${day}.${month}.${year}`
 }
@@ -55,12 +55,12 @@ function showTodos () {
     elListGroupTodo.innerHTML = ""
     todos.forEach((item, i) => {
         elListGroupTodo.innerHTML += `
-          <li onclick="(setCompleted(${i}))" class="list-group-item flex justify-between border-2 border-white ${item.completed == true ? "completed" : "" }">
+          <li onclick="(setCompleted(${i}))" class="list-group-item flex justify-between border-1 border-gray-200 p-1 rounded-[7px] hover:bg-gray-100 ${item.completed == true ? "opacity-30" : "" }">
       ${item.text}
       <div class="todo-icons">
         <span class="opacity-50 mr-2">${item.time}</span>
-        <button onclick=(editTodo(${i})) class="btn btn-active">edit</button>
-        <button onclick=(deleteTodo(${i})) class="btn btn-active">delete</button>
+        <button onclick=(editTodo(${i})) class="btn shadow-none  bg-white border-white">✏️</button>
+        <button onclick=(deleteTodo(${i})) class="btn btn-active  bg-white border-white">🗑</button>
       </div>
     </li>
         `
@@ -80,7 +80,6 @@ elFormCreate.addEventListener("submit", (e) => {
     e.preventDefault()
 
     const todoText = elFormCreate['input-create'].value.trim()
-    elListGroupTodo.innerHTML = ''
     elFormCreate.reset()
     if(todoText.length){
         todos.push({text:todoText, time:getTime(), completed:false})
@@ -119,8 +118,30 @@ function setCompleted(id){
     showTodos()
 }
 
+elFormEdit.addEventListener("click", (e) => {
+    e.preventDefault
+
+    const todoText = elFormEdit['input-edit'].value.trim()
+    elFormEdit.reset()
+    if(todoText.length){
+        todos.splice(editItemId, 1,{text:todoText, time:getTime(), completed:false})
+        setTodos()
+        showTodos()
+        close()
+    } else {
+        showMessage("message-edit", "Please, enter some todo...")
+    }
+})
+
+document.addEventListener("keydown" , (e) => {
+    if(e.which == 27){
+        close()
+    }
+})
+
 function editTodo(id){
     open()
+    editItemId = id
 }
 
 function open(){

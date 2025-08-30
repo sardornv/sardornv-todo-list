@@ -1,50 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Sardornv-Todo-List</title>
   <link rel="stylesheet" href="./css/output.css">
 </head>
-<body>
-  <header class="my-5 text-center">
-    <h4 id="full-day">00:00:00</h4>
+<body class="bg-white text-black h-full">
+  <header class="my-5 text-center pt-10">
+    <h4 id="full-day" class="text-2xl font-semibold">00:00:00</h4>
     <div class="time-container">
         <span id="hour">Hh</span>
         <span id="minute">Mm</span>
         <span id="second">Ss</span>
     </div>
-    <h1 class="display-2 text-primary">Todo List</h1>
+    <h1 class="display-2 text-primary text-5xl">Todo List</h1>
     <small>
       by
-      <a href="#">Sardornv</a>
+      <a class="text-primary" href="https://t.me/nvsardorr">Sardornv</a>
     </small>
 </header>
-<main class="container">
+<main class="container flex justify-center flex-col max-w-[900px] w-[100%] ml-auto mr-auto pr-[10px] pl-[10px]">
   <form id="form-create" class="mb-3">
-    <div class="mb-3">
-      <input type="text" id="input-create" class="mb-1 form-control" placeholder="Type todo..." autocomplete="off"/>
+    <div class="mb-3 flex justify-center flex-col">
+      <input type="text" id="input-create" class="mb-1 form-control border-1 p-2 rounded-[7px] border-gray-300 hover:bg-gray-100" placeholder="Type todo..." autocomplete="off"/>
       <span id="message-create" class="text-danger"></span>  
     </div>
-    <button class="btn btn-outline block ms-auto">Add</button>
+    <button class="btn block ms-auto bg-white border-primary shadow-none text-primary hover:bg-primary hover:text-white hover:border-primary">Add</button>
   </form>
 
   <ul id="list-group-todo" class="list group"></ul>
 
 
-  <div id="modal" class="modal-todo hidden">
+  <div id="modal" class="modal-todo hidden border-1 border-gray-200 rounded-[7px] absolute">
     <div class="card">
       <div class="card-header flex justify-between align-middle"></div>
-      <h5>Change This Todo</h5>
-      <p>Delete</p>
+      <h5 class="text-2xl text-primary pt-2 pl-7">Change This Todo</h5>
     </div>
     <div class="card-body">
       <form id="form-edit" class="mb-3">
         <div class="mb-3">
-          <input type="text" id="input-edit" class="mb-1 form-control" placeholder="Type todo..." autocomplete="off"/>
+          <input type="text" id="input-edit" class="mb-1 form-control border-1 border-gray-300 rounded-[7px] p-1 w-[300px]" placeholder="Type todo..." autocomplete="off"/>
           <span id="message-edit" class="text-danger"></span>
         </div>
-        <button class="btn btn-outline block ms-auto">
+        <button class="btn bg-white text-primary shadow-none border-primary hover:bg-primary hover:text-white block ms-auto">
           Save Changes
         </button>
       </form>
